@@ -10,17 +10,14 @@ class FotoKos extends Model
 
     protected $fillable = ['kos_id', 'path', 'urutan'];
 
+    // URL foto — langsung pakai path (bisa URL eksternal atau storage)
+    public function getUrlAttribute(): string
+    {
+        return $this->path;
+    }
+
     public function kos()
     {
         return $this->belongsTo(Kos::class, 'kos_id');
-    }
-
-    public function getUrlAttribute(): string
-    {
-        if (str_starts_with($this->path, 'http://') || str_starts_with($this->path, 'https://')) {
-            return $this->path;
-        }
-
-        return asset('storage/' . ltrim($this->path, '/'));
     }
 }
